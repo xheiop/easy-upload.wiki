@@ -48,7 +48,7 @@ Now search for the Tampermonkey entry and enable the "Allow access to file URIs"
 // @grant        GM_openInTab
 // @grant        GM_xmlhttpRequest
 // @grant        GM_setClipboard
-// @require      file:///Users/YOURNAME/xxx/easy-seed/.cache/easy-upload.user.js
+// @require      file:///Users/YOURNAME/xxx/easy-upload/.cache/easy-upload.user.js
 // ==/UserScript==
 (function() {
     'use strict';
