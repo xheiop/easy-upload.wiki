@@ -21,7 +21,7 @@ Now search for the Tampermonkey entry and enable the "Allow access to file URIs"
 // @version      ${version}
 // @description  ${description}
 // @author       ${author}
-// @require      https://cdn.bootcss.com/jquery/1.7.1/jquery.min.js
+// @require      https://s4.zstatic.net/ajax/libs/jquery/1.7.1/jquery.min.js
 // @match        https://passthepopcorn.me/torrents.php?id=*
 // @match        http://*/details.php?id=*
 // @match        https://*/details.php?id=*
