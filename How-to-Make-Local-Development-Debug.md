@@ -54,7 +54,13 @@ Now search for the Tampermonkey entry and enable the "Allow access to file URIs"
     'use strict';
 })();
 ```
-* run `yarn commit` to commit changes.
 
-* run `yarn build` to create a new script in dist directory.
+## Commands
+
+* `yarn dev`: start the project, and watch the files changes under src folder.
+* `yarn commit`: Commit your changes and normalize the commit message.
+* `yarn icon [file name of site under src/config folder]`: update the icon field
+* `yarn support`: update the `SUPPORTED.md` file, should be executed whenever a site config file is added or removed
+* `yarn build`: In most of the scenarios, no need to run this command. DO NOT commit the changes for the dist folder.
+
 
