@@ -20,7 +20,7 @@
 
 #### Development
 
-* [How to Make Local Development Debug](https://github.com/techmovie/easy-seed/wiki/How-to-Make-Local-Development-Debug)
+* [How to perform local development and debugging](https://github.com/techmovie/easy-upload/wiki/How-to-perform-local-development-and-debugging)
 * [How to Add Unsupported Sites](https://github.com/techmovie/easy-seed/wiki/How-to-Add-Unsupported-Sites)
 
 
