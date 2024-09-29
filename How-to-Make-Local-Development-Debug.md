@@ -1,4 +1,4 @@
-The project uses [vite-plugin-monkey](https://github.com/lisonge/vite-plugin-monkey). To avoid Content-Security-Policy errors on some sites, it is recommended to install the “[Disable-CSP](https://github.com/lisonge/Disable-CSP)” extension at first.
+The project uses [vite-plugin-monkey](https://github.com/lisonge/vite-plugin-monkey). To avoid Content-Security-Policy errors on some sites, it is recommended to install the [Disable-CSP](https://github.com/lisonge/Disable-CSP) extension at first.
 
 * Run `yarn` to install the dependencies.
 * Use `yarn dev` to start the project. On the first run, the script will be installed automatically. If there are any file changes, the browser will automatically refresh.
