@@ -1,193 +1,82 @@
-## Site Config Rules
+> **Important:** The hand-written YAML guide in older versions of this wiki is out of date: field names and tag keys have changed. Use this page and the documents in the repository instead.
 
-To configure a site properly, it's important to understand the related configuration for the target site. For example, let's take the HDHome config as an example to explain the rules in detail.
+Since 7.1.0, issues requesting support for a new site are no longer accepted. New sites come in as pull requests that **you have tested on the site yourself**. An AI coding assistant (Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, ...) can write the site config, or you can write it by hand.
 
-* YAML config files should be placed in the src/config folder with a unique and common abbreviation for the site.
+This page is an overview. The two documents in the repository are authoritative:
 
-* the video attributes should be standardized into a unified format that includes `category`, `videoType`, `videoCodec`, `audioCodec`, `source`, and `resolution`.
+- [CONTRIBUTING-en.md](https://github.com/xheiop/easy-upload/blob/master/CONTRIBUTING-en.md): the whole process, from capturing the page config to opening the pull request
+- [scripts/site-config/rules.md](https://github.com/xheiop/easy-upload/blob/master/scripts/site-config/rules.md): the raw config format, and the fields, values and mapping rules of a site config
 
-* While only the category selection on the upload page has multiple video attributes by default, category in Chinese sites often includes a mix of video category and other attributes. For example, the `Movie Remux` is composed of category and `videotype`. Other attributes usually have definite meanings and can be directly matched with attributes defined in the formed data. However, in special cases where category can be directly matched, but `videoType` is still in multiple attributes, like in BHD, the values of `Category` and `VideoType` should be swapped, and filtering after this relies on category by default.
+## Before you start
 
-* Filtering with category and other attributes can help you get the unique value of type on the upload page and assign a value in the drop-down select element. Even if other attributes can be directly matched, the corresponding values of category should be added together with the attributes to filter out the unique value with category. For instance, on the HDH upload form, the option value for 2160P is 1, which should be set as the initial digit in its array (IMPORTANT). Similarly, the values of Movies UHD Blu-ray and Movies 2160p in type should be set as the last few digits in the array since the video resolution of these two types is 2160P. Other attributes should be configured accordingly until the unique type can be derived from the intersecting.
+- An account on the site with access to its torrent upload page
+- Tampermonkey or Violentmonkey with the latest easy-upload installed
+- Node.js 20 or later and Yarn (`corepack enable`)
+- A fork and clone of the repository, with `yarn install` run in it
 
-* If some of the attributes in the standard data have no corresponding form to be filled in on a site, the attribute of the selector key is no longer needed. In this case, only the map key needs to be configured, following the above rule.
+## Process
 
-* Different sites may have additional or reduced sub-attributes under the map of different attributes. For instance, in BHD, bluray is further divided into BD100, BD66, BD50, etc. To account for these differences, add these items to the map and perform the corresponding processing when handling target data in these sites.
+### 1. Capture the raw config of the upload page
 
-* Tags also need to be checked in some Chinese sites, and only the tags of Mandarin, Chinese, Cantonese, HDR10, HDR10+, DolbyVision, DIY are currently supported. Configure the tag attribute with the corresponding CSS selector.
+Open the site's torrent upload page and click the green `[EASY-UPLOAD]Export page config` button at the bottom right. The raw config is copied to your clipboard. Save it as `<SiteName>.raw.yaml` in the repository root; git ignores `*.raw.yaml`, so it cannot be committed by accident.
 
-* Add corresponding quick search config for a new site, following the example of config.
+The raw config only records the form's field names, selectors, dropdown options and labels. It contains no passkey, hidden field values or other account data.
 
-## Config YAML example
+The button only appears on sites easy-upload cannot transfer to yet, on pages whose path contains `upload` or `/torrents/create`. If the upload page's URL is not covered by `match` in `vite.config.js`, the script does not run there; add a pattern first.
 
+### 2. Write the site config
+
+Open your AI coding assistant in the repository and ask something like:
+
+```text
+Follow scripts/site-config/rules.md to write src/config/<SiteName>.yaml from <SiteName>.raw.yaml. Validate it with yarn site-config and fix every error.
 ```
- HDHome:
-    url: 'https://hdhome.org'
-    host: hdhome.org
-    siteType: NexusPHP
-    asSource: false
-    asTarget: true
-    uploadPath: /upload.php
-    # quick search related config
-    search:
-      # search path
-      path: /browse.php
-      # option value of imdb search select element
-      imdbOptionKey: '4'
-      # option value of movie name search select element
-      nameOptionKey: '0'
-      # imdb replacer
-      replaceKey: ['tt','imdb']
-      # params for search default ordered in torrent size
-      params:
-        # key with search parm
-        search: '{imdb}'
-        # if imdb search key differs from the name search key，an independent search key is needed
-        search: '{name}'
-        sort: '5'
-        type: desc
-        # search type 
-        search_area: '{optionKey}'
-    # name or title
-    name: 
-      # dom selector of corresponding input or select element
-      selector: '#name'  
-    subtitle:
-      selector: 'input[name="small_descr"]'
-    description:
-      selector: '#descr'
-    imdb:
-      selector: 'input[name="url"][type="text"]'
-    # douban link, leave empty if not support 
-    douban:
-      selector: 'input[name="douban_id"]'
-    # anonymous upload
-    anonymous: 
-      selector: 'input[name="uplver"]'
-    # tag checkbox
-    tags: 
-      chineseAudio: '#tag_gy'
-      DIY: '#tag_diy'
-      cantoneseAudio: '#tag_yy'
-      chineseSubtitle: '#tag_zz'
-      HDR: '#tag_hdr10'
-      HDR10+: '#tag_hdrm'
-      DolbyVision: '#tag_db'
-     # like movie,tv,tvPack, etc. 
-    category: 
-      selector: '#browsecat'
-      map:
-        movie:
-          - '411'
-          - '412'
-        tv:
-          - '425'
-          - '426'
-        tvPack:
-          - '432'
-          - '433'
-        documentary:
-          - '417'
-          - '418'
-        concert: '441'
-        sport:
-          - '442'
-          - '443'
-        cartoon:
-          - '444'
-          - '445'
-        variety: []  
-    videoCodec:
-      selector: 'select[name="codec_sel"]'
-      map:
-        h264: '1'
-        hevc: '12'
-        x264: '1'
-        x265: '2'
-        h265: '2'
-        mpeg2: '4'
-        mpeg4:
-          - '5'
-          - '412'
-          - '418'
-          - '426'
-          - '433'
-          - '445'
-        vc1: '3'
-        xvid: '5'
-        dvd: '5'    
-    source:
-      selector: 'select[name="source_sel"]'
-      map:
-        uhdbluray: '9'
-        bluray: '1'
-        hdtv: '4'
-        dvd: '3'
-        web: '7'
-        vhs: '8'
-        hddvd: '8'    
-    audioCodec:
-      selector: 'select[name="audiocodec_sel"]'
-      map:
-        aac: '6'
-        ac3: '15'
-        dd: '15'
-        dd+: '15'
-        dts: '3'
-        truehd: '13'
-        lpcm: '14'
-        dtshdma: '11'
-        atmos: '12'
-        dtsx: '17'
-    videoType:
-      selector: 'select[name="medium_sel"]'
-      map:
-        uhdbluray:
-          - '10'
-          - '499'
-        bluray:
-          - '1'
-          - '450'
-        remux:
-          - '3'
-          - '415'
-        encode:
-          - '7'
-          - '411'
-        web:
-          - '11'
-          - '411'
-        hdtv:
-          - '5'
-          - '412'
-          - '413'
-        dvd:
-          - ''
-          - '411'
-        dvdrip:
-          - '7'
-          - '411'
-        other: ''  
-    resolution:
-      selector: 'select[name="standard_sel"]'
-      map:
-        2160p:
-          - '1'
-          - '499'
-          - '416'
-        1080p:
-          - '2'
-          - '414'
-        1080i:
-          - '3'
-          - '424'
-        720p:
-          - '4'
-          - '413'
-        576p:
-          - '5'
-          - '411'
-        480p:
-          - '5'
-          - '411'
+
+The repository ships a `site-config` skill at `.agents/skills/site-config/` (Claude Code loads it through `.claude/skills/site-config`), and tools that read `AGENTS.md` find the guide too. Point any other tool at `scripts/site-config/rules.md` first.
+
+The site name becomes the key shown in the UI and saved in users' settings, so it is hard to change later. Follow the style of the existing names in `src/config/`, such as `HDHome`, `PTer` or `qingwa`.
+
+### 3. Validate
+
+```bash
+yarn site-config --raw <SiteName>.raw.yaml --name <SiteName>
 ```
+
+The validator checks that every selector and dropdown value in the config exists in the raw config, fetches the site icon and writes `src/config/<SiteName>.yaml` back. Fix every `✗` error, and go through every `!` warning and `# TODO` comment.
+
+### 4. Test on the real site
+
+1. Run `yarn dev` and install the development build (see [[How to perform local development and debugging|How-to-perform-local-development-and-debugging]]). Disable the released easy-upload while testing
+2. Tick the new site under "Enable sites for transfer" in the easy-upload settings
+3. Open a torrent page on a supported site and transfer it to the new site
+4. Check every field on the upload page: title, subtitle, description, IMDb/Douban link, MediaInfo, torrent file, and the category, medium, codec, audio codec, resolution, area, team, anonymous and tag controls
+5. Test at least one movie and one TV series. If the site has categories for 4K, Blu-ray discs, remuxes and so on, test those too
+6. You do not have to publish anything. When a field is wrong, fix the config, reload the upload page and test again. Run step 3 once more at the end
+
+### 5. Open the pull request
+
+- Commit `src/config/<SiteName>.yaml` and any other change the site really needs (a `match` pattern in `vite.config.js`, a custom filler or extractor). You can run `yarn support` to update `SUPPORTED.md`
+- Do not commit `dist/easy-upload.user.js`; `yarn build` rewrites it
+- Use [Conventional Commits](https://www.conventionalcommits.org/) for the commit message, e.g. `feat(config): add <SiteName> site config`
+- Fill in the pull request template: the torrents you tested with, screenshots of the filled upload form, and the raw config
+
+New-site pull requests without a test record will not be merged.
+
+## Things to get right
+
+rules.md has the full rules. These are the points most often gotten wrong.
+
+**Use the semantic keys.** Keys in a `map` must be easy-upload's internal values: `movie`, `tv`, `tvPack`, `documentary`, `cartoon` for categories, and `chinese_audio`, `cantonese_audio`, `chinese_subtitle`, `diy`, `hdr`, `hdr10_plus`, `dolby_vision` for tags. The `chineseAudio`, `HDR10+` and `DolbyVision` keys from the old wiki example are no longer used.
+
+**Combined categories use intersection.** Many NexusPHP sites put type, medium and resolution in one category dropdown, such as "Movies Remux 1080p". easy-upload intersects the arrays of the category, videoType, resolution and other maps to find the one category value:
+
+- For an attribute that has its own dropdown, the **first element** of the array is that dropdown's value, followed by every category value that implies the attribute. Example: `1080p: ['2', '414', '420']`, where `'2'` is the resolution dropdown's value and the rest are category values whose text contains 1080p.
+- For an attribute without its own dropdown, leave out `selector` and give only the `map`.
+
+**When in doubt, leave it out.** If you are not sure what an option means, do not map it; add a `# TODO:` comment saying what is unclear. A wrong mapping is worse than a missing one.
+
+**Start from existing configs.** `PTHome.yaml` (one dropdown per attribute), `HDHome.yaml` (combined categories), `Blutopia.yaml` (UNIT3D), plus other configs of the same engine that use the same field names.
+
+## Sites that need custom code
+
+Sites on standard engines such as NexusPHP or UNIT3D usually need only the YAML. If the form or the torrent page behaves differently, write a filler in `src/target/target-filler/` or an extractor in `src/source/info-extractors/` that extends the base class and registers itself. [AGENTS.md](https://github.com/xheiop/easy-upload/blob/master/AGENTS.md) describes the architecture.
