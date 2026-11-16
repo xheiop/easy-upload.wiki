@@ -3,8 +3,6 @@
 #### 使用教程
 [教程](https://github.com/techmovie/easy-upload/wiki/%E4%BD%BF%E7%94%A8%E6%95%99%E7%A8%8B)
 
-#### 指南
-* [如何获取ptpimg的apiKey](https://github.com/techmovie/easy-seed/wiki/%E5%A6%82%E4%BD%95%E8%8E%B7%E5%8F%96ptpimg%E7%9A%84apiKey)
 
 #### 开发相关
 
