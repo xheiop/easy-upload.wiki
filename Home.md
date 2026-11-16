@@ -11,8 +11,6 @@
 
 ## English Version
 
-#### Guide
-* [How to get the apiKey of ptpimg](https://github.com/techmovie/easy-seed/wiki/How-to-get-the-apiKey-of-ptpimg)
 
 #### Development
 
