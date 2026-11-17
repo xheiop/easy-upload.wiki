@@ -8,7 +8,7 @@ easy-upload is a userscript for transferring torrents between private trackers. 
 
 **使用**
 
-- [[使用教程]]：安装、转种、豆瓣简介、截图处理、快速检索、设置、自己发种、常见问题
+- [[使用教程]]：安装、转种、豆瓣简介、截图处理、快速检索、设置、音乐种子、自己发种、常见问题
 
 **开发**
 
@@ -19,7 +19,7 @@ easy-upload is a userscript for transferring torrents between private trackers. 
 
 **Usage**
 
-- [[Usage Guide|Usage-Guide]]: installation, transferring, Douban info, screenshots, quick search, settings, your own uploads, FAQ
+- [[Usage Guide|Usage-Guide]]: installation, transferring, Douban info, screenshots, quick search, settings, music torrents, your own uploads, FAQ
 
 **Development**
 

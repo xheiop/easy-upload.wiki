@@ -95,7 +95,7 @@ Click the gear icon next to the panel title. Saving reloads the page. Settings l
 | Enable sites for transfer | Which sites "One-click transfer" lists. With none ticked, all are listed; tick only the sites you have accounts on |
 | Enable sites for search | Which sites "Quick search" lists. With none ticked, all are listed |
 | Enable sites for batch transfer | Which sites "Batch transfer" opens |
-| Extra feature toggles | Turn off one-click transfer, quick search, thumbnail conversion, image rehosting, site icons, the acknowledgment or the Douban button |
+| Extra feature toggles | Turn off one-click transfer, quick search, thumbnail conversion, image rehosting, site icons, the acknowledgment, the Douban button, or merging music uploads into an existing torrent group (see "Music torrents" below) |
 
 ## Publishing on the upload page
 
@@ -112,6 +112,32 @@ The description starts with an acknowledgment such as "Torrent from XXX. All tha
 Check everything, then publish. After publishing, download the torrent file from the target site and seed with that one.
 
 > **Note:** Only upload pages opened from the panel are filled in. easy-upload remembers just the last torrent you clicked, so opening an upload page directly fills nothing.
+
+### Music torrents
+
+Music torrents can be transferred between RED, Orpheus and DicMusic. Open the torrent's permalink on the source site (with `torrentid=` in the URL) and click the target site in the panel.
+
+**What gets filled in**
+
+- RED: album title, year, release type, tags, artists, album description and cover, plus the release details (media, format, bitrate, remaster year, record label, catalogue number and so on).
+- Orpheus and DicMusic: the whole form, through the site's own JSON import.
+- The torrent file and the source site's rip logs.
+
+**Rip logs**
+
+For CD rips, the original log files stored on the source site are attached, byte for byte, not text copied from the web page. If the original files cannot be fetched, no log is attached; download the logs from the source site and add them yourself. A log field you clear by hand is not filled again.
+
+**When the target already has the album**
+
+When transferring to one of these sites, easy-upload first searches the target for the same album:
+
+- **Merged automatically**: when the title, artists and year match, the release type does not conflict, and exactly one torrent group fits, the "add format" page of that group opens. A notice at the top names the group. If it is the wrong one, click "Wrong group? Upload as a new group" to go back to the normal upload page, filled in as a new album, without searching again.
+- **Candidates listed**: when some groups look similar but the match is not certain (the artist is spelled differently, the year is one off, the title has different edition info, or the site has duplicate groups), nothing opens. Up to 5 possible groups are listed above the upload form, each marked with what differs. Click a group name to open it in a new tab, or "Add to this group" to open its "add format" page.
+- **Nothing similar**: the page is filled in as a new album.
+
+The comparison ignores case, full-width characters, accents and punctuation, treats `&` and `and` as the same, and ignores edition info in brackets such as Remastered, Deluxe or a year. An artist's romanized and original names, or simplified and traditional Chinese spellings, are not treated as the same artist; those groups are only listed as candidates.
+
+If you prefer to check for duplicates yourself, tick "Don't merge music uploads into an existing torrent group automatically" under "Extra feature toggles" in the settings. easy-upload then never searches and always fills in a new album; to add a format, open that group's upload page on the target site yourself.
 
 ### Your own uploads
 
@@ -130,7 +156,7 @@ On sites easy-upload cannot transfer to yet, a green `[EASY-UPLOAD]Export page c
 
 ## Caveats
 
-- Music, music video and anime transfers are not fully supported; the category may stay empty.
+- Apart from music transfers between RED, Orpheus and DicMusic, music, music video and anime transfers are not fully supported; the category may stay empty.
 - Descriptions on Chinese sites often carry images that are not screenshots (posters, group logos). easy-upload filters some of them, but some may remain after transferring to an international site; remove them by hand.
 - Most international sites require full MediaInfo, which some Chinese torrents do not include. Add it yourself when transferring to an international site.
 - Some Chinese sites have very irregular categories, so a few torrents may not get a category. Issues about these are welcome.
@@ -148,6 +174,10 @@ It may be unticked under "Enable sites for transfer", or the site may not suppor
 **The upload page is not filled in**
 
 Make sure you opened it by clicking the site name in the panel. If both the released and the development build are installed, disable one. Otherwise open the console with F12, look for easy-upload errors, and include them in an issue.
+
+**A music upload was merged into the wrong torrent group**
+
+Click "Wrong group? Upload as a new group" in the notice at the top of the upload page, or turn automatic merging off in the settings. When you open an issue, include the links to the source and target torrent groups and the console line `[easy-upload] existing music group lookup`.
 
 **I want easy-upload to support a new site**
 
